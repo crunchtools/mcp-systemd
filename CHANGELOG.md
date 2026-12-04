@@ -11,6 +11,7 @@ Entries prior to 2026-09-19 are back-filled from GitHub Release notes (RT #1484)
 
 ### Fixed
 
+- The image builds again: journalctl is installed on Hummingbird's non-FIPS builder, signature checks still on, and copied into the FIPS image, working around the FIPS builder's failure to verify ML-DSA-87+Ed448 package signatures (a2314).
 - `.sdlc/bin/sdlc` is sdlc's current bootstrap again: cosign comes from Red Hat's hardened image on registry.access.redhat.com, never ghcr.io (a2130).
 
 ## [0.4.0] - 2026-11-24

@@ -6,7 +6,8 @@ COPY pyproject.toml uv.lock ./
 RUN uv export --frozen --no-dev --no-emit-project \
       --format requirements-txt -o /requirements.txt
 
-FROM quay.io/hummingbird/python:3.14-fips-builder AS builder
+# Hummingbird FIPS builder bug: rpm can't verify ML-DSA-87+Ed448 package signatures, so dnf runs on the non-FIPS builder (gpgcheck still on). Revert when fixed.
+FROM quay.io/hummingbird/python:3.14-builder AS builder
 USER 0
 RUN dnf install -y --setopt=install_weak_deps=False systemd && dnf clean all
 WORKDIR /app
